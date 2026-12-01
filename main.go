@@ -8,7 +8,7 @@ import (
 	"os"
 )
 
-const version = "v6"
+const version = "v7"
 
 func main() {
 	port := os.Getenv("PORT")
@@ -16,8 +16,7 @@ func main() {
 		port = "8080"
 	}
 	http.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
-		// v6 is broken on purpose: the health check always fails.
-		http.Error(w, "rusak", http.StatusInternalServerError)
+		fmt.Fprintln(w, "ok")
 	})
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		// Shows only whether the variable is set, never its value.
