@@ -8,7 +8,7 @@ import (
 	"os"
 )
 
-const version = "v1"
+const version = "v2"
 
 func main() {
 	port := os.Getenv("PORT")
